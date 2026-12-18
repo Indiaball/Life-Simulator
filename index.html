@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Life Simulator</title>
+        <link rel="stylesheet" href="login.css">
+        <link rel="stylesheet" href="game.css">
+        <link rel="stylesheet" href="score.css">
+    </head>
+    <body>
+        <div id="loginScreen" class="screen">
+            <h1>Life Simulator</h1>
+            <p>Bitlife but not rated 'R'</p>
+            <input type="text" id="nameInput" placeholder="Username" autocomplete="username">
+            <input type="password" id="passwordInput" placeholder="Password" autocomplete="current-password">
+            <button id="loginButton">Login / Create Account</button>
+            <button id="manageAccountsButton">Manage Accounts</button>
+            <button id="themeColorButton">Change Theme Color</button>
+            <div id="themeColorMenu" style="display: none;">
+                <h3>Choose Your Colors</h3>
+                <label for="topColorPicker">Select Top Color:</label>
+                <input type="color" id="topColorPicker" value="#00ff15">
+                <br><br>
+                <label for="midColorPicker">Select Middle Color:</label>
+                <input type="color" id="midColorPicker" value="#00e5ff">
+                <br><br>
+                <label for="bottomColorPicker">Select Bottom Color:</label>
+                <input type="color" id="bottomColorPicker" value="#7700ff">
+                <br><br>
+                <button id="resetThemeButton">Reset Theme</button>
+                <button id="closeThemeButton">Close</button>
+            </div>
+        </div>
+        <div id="accountManagementScreen" class="screen">
+            <h1>Account Management</h1>
+            <input type="text" id="deleteUsernameInput" placeholder="Username to delete">
+            <button id="deleteAccountButton">Delete Account</button>
+            <button id="clearAccountsButton">Clear All Accounts</button>
+            <button id="backToLoginFromAccountMgmt">Back to Login</button>
+        </div>
+        <div id="gameScreen" class="screen">
+            <h1>Create Your Character</h1>
+            <p>Customize your character before starting your life.</p>
+            <label for="characterName">Character Name</label>
+            <input type="text" id="characterName" placeholder="Enter Character Name">
+            <label for="genderDropdown">Gender</label>
+            <select id="genderDropdown">
+                <option value="Select">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+            </select>
+            <label for="countryDropdown">Starting Country</label>
+            <select id="countryDropdown">
+                <option value="Select">Select Country</option>
+                <option value="USA">United States</option>
+                <option value="Canada">Canada</option>
+                <option value="UK">United Kingdom</option>
+                <option value="India">India</option>
+                <option value="Australia">Australia</option>
+                <option value="Random">Random</option>
+            </select>
+            <label for="difficultyDropdown">Difficulty</label>
+            <select id="difficultyDropdown">
+                <option value="Select">Select Difficulty</option>
+                <option value="Easy">Easy</option>
+                <option value="Normal">Normal</option>
+                <option value="Hard">Hard</option>
+            </select>
+            <button id="startLifeButton">Start Life</button>
+            <button id="backButton">Back to Login</button>
+        </div>
+        <div id="lifeScreen" class="screen">
+            <h1>Your Life</h1>
+            <h2 id="playerName">Character Name</h2>
+            <div id="lifeStats">
+                <h3>Life Statistics</h3>
+                <p>Age: <span id="ageStat">0</span></p>
+                <p>Health: <span id="healthStat">100</span>%</p>
+                <p>Happiness: <span id="happinessStat">100</span>%</p>
+                <p>Intelligence: <span id="intelligenceStat">50</span>%</p>
+                <p>Money: $<span id="moneyStat">0</span></p>
+                <p>Career: <span id="careerStat">Unemployed</span></p>
+                <p>Education: <span id="educationStat">None</span></p>
+            </div>
+            <div id="lifeEvents">
+                <h3>Life Events</h3>
+                <p id="eventDescription">Your life has just begun!</p>
+                <div id="eventChoices"></div>
+            </div>
+            <div id="lifeActions">
+                <h3>Actions</h3>
+                <button id="ageUpButton">Age Up (+1 Year)</button>
+                <button id="educationButton">Education</button>
+                <button id="careerButton">Career</button>
+                <button id="financeButton">Finances</button>
+                <button id="relationshipsButton">Relationships</button>
+                <button id="activitiesButton">Activities</button>
+            </div>
+            <div id="actionMenu" style="display: none;">
+                <h3 id="actionMenuTitle">Actions</h3>
+                <div id="actionMenuContent"></div>
+                <button id="closeActionMenuButton">Close</button>
+            </div>
+            <button id="saveGameButton">Save Game</button>
+            <button id="exitGameButton">Exit to Login</button>
+        </div>
+        <div id="scoreScreen" class="screen">
+            <h1>Life Summary</h1>
+            <p>Your life has come to an end.</p>
+            <div id="finalStats">
+                <h3>Your Final Statistics</h3>
+                <p>Age: <span id="finalAge">0</span></p>
+                <p>Money: $<span id="finalMoney">0</span></p>
+                <p>Career: <span id="finalCareer">Unemployed</span></p>
+                <p>Happiness: <span id="finalHappiness">0</span>%</p>
+                <p>Education: <span id="finalEducation">None</span></p>
+            </div>
+            <h2>Final Score: <span id="finalScore">0</span></h2>
+            <button id="backButton2">Start a New Life</button>
+            <button id="returnToLoginButton">Back to Login</button>
+        </div>
+        <script src="code.js"></script>
+    </body>
+</html>
