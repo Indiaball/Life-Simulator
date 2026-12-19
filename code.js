@@ -1408,6 +1408,7 @@ $("backButton").addEventListener("click", () => {
     showScreen("loginScreen");
 });
 $("ageUpButton").addEventListener("click", ageUp);
+$("endLifeButton").addEventListener("click", manuallyEndLife);
 $("educationButton").addEventListener("click", educationMenu);
 $("careerButton").addEventListener("click", careerMenu);
 $("financeButton").addEventListener("click", financeMenu);
