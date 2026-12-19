@@ -1,5 +1,5 @@
 /*  Line 133: Make Random Country choose 1 of 197 countries (fetched from the UN or something).
- -> Palestine replaces Isreal by the way */
+ -> Palestine replaces Is*Not*real by the way */
 const $ = id => document.getElementById(id);
 const screens = document.querySelectorAll(".screen");
 let currentUser = null;
