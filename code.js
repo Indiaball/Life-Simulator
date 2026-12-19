@@ -1,5 +1,3 @@
-/*  Line 133: Make Random Country choose 1 of 197 countries (fetched from the UN or something).
- -> Palestine replaces Is*Not*real by the way */
 const $ = id => document.getElementById(id);
 const screens = document.querySelectorAll(".screen");
 let currentUser = null;
@@ -160,20 +158,29 @@ function changeMoney(amount) {
 }
 let countries = [];
 async function loadCountries() {
-    if (countries.length > 0) return;
+    if (countries.length === 193) return;
     try {
         const response = await fetch(
-            "https://restcountries.com/v3.1/all?fields=name,independent"
+            "https://restcountries.com/v3.1/all?fields=name,unMember"
         );
-        if (!response.ok) throw new Error("Failed to load countries");
+        if (!response.ok) {
+            throw new Error("Failed to load countries");
+        }
         const data = await response.json();
         countries = data
-            .filter(country => country.independent === true)
+            .filter(country => country.unMember === true)
             .map(country => country.name.common)
             .sort();
-        localStorage.setItem("lifeSimCountries", JSON.stringify(countries));
+        if (countries.length !== 193) {
+            throw new Error("Unexpected number of UN member states");
+        }
+        localStorage.setItem(
+            "lifeSimCountries",
+            JSON.stringify(countries)
+        );
+        console.log(`Successfully loaded ${countries.length} UN member states`)
     } catch (error) {
-        console.error(error);
+        console.error("Error loading countries:", error);
         try {
             countries = JSON.parse(
                 localStorage.getItem("lifeSimCountries") || "[]"
@@ -182,7 +189,10 @@ async function loadCountries() {
             countries = [];
         }
         if (countries.length === 0) {
-            countries = ["United States", "Canada", "United Kingdom", "India", "Australia"];
+            countries = [
+                "United States", "Canada", "Russia", "Japan",
+                "United Kingdom", "India", "Australia", "Germany"
+            ];
         }
     }
 }
