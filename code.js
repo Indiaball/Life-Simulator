@@ -1,3 +1,5 @@
+/*  Line 133: Make Random Country choose 1 of 197 countries (fetched from the UN or something).
+ -> Palestine replaces Isreal by the way */
 const $ = id => document.getElementById(id);
 const screens = document.querySelectorAll(".screen");
 let currentUser = null;
@@ -128,8 +130,12 @@ function startLife() {
         alert("Complete all character options.");
         return;
     }
-    if (country === "Random") {
-        const countries = ["USA", "Canada", "UK", "India", "Australia"];
+    if (country === "Random") { //Add more countries.
+        const countries = [
+            "USA", "Canada", "UK", "India", "Australia", "Germany", "France", 
+            "Japan", "Brazil", "Mexico", "South Africa", "Egypt", "Nigeria", 
+            "Kenya", "Australia", "New Zealand", "Argentina", "Chile", "Colombia"
+        ];
         country = countries[random(0, countries.length - 1)];
     }
     const startingMoney = {
@@ -903,6 +909,12 @@ function endLife() {
     $("finalScore").textContent = calculateScore().toLocaleString();
     saveProgress();
     showScreen("scoreScreen");
+}
+function manuallyEndLife() {
+    if (!player || !player.alive) return;
+    if (confirm("Are you sure you want to end this life and view your final score?")) {
+        endLife();
+    }
 }
 function exitGame() {
     saveProgress();
