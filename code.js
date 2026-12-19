@@ -176,120 +176,391 @@ function updateStats() {
     $("educationStat").textContent = player.education;
 }
 const lifeEvents = [
+    // CHILDHOOD (AGES 6–12)
     {
-        minAge: 0,
+        minAge: 6,
         maxAge: 12,
-        text: "You found a new hobby. What do you want to try?",
+        text: "Your school is hosting a talent show!",
         choices: [
-            { text: "Reading", intelligence: 8, happiness: 2 },
-            { text: "Sports", health: 8, happiness: 5 },
-            { text: "Video Games", happiness: 10, intelligence: 2 }
+            { text: "Participate", happiness: 10, intelligence: 3 },
+            { text: "Watch Your Friends", happiness: 5 },
+            { text: "Stay Home", happiness: -3 }
         ]
     },
     {
         minAge: 6,
-        maxAge: 18,
-        text: "You have an important test tomorrow.",
+        maxAge: 12,
+        text: "You find a lost wallet at school.",
         choices: [
-            { text: "Study All Night", intelligence: 10, health: -5 },
-            { text: "Study Normally", intelligence: 6, happiness: -2 },
-            { text: "Don't Study", happiness: 5, intelligence: -5 }
+            { text: "Return It", happiness: 10 },
+            { text: "Keep the Money", money: 100, happiness: -5 },
+            { text: "Give It to a Teacher", happiness: 5 }
+        ]
+    },
+    {
+        minAge: 6,
+        maxAge: 12,
+        text: "Your parents offer to enroll you in an extracurricular activity.",
+        choices: [
+            { text: "Join a Sports Team", health: 10, happiness: 5 },
+            { text: "Join a Science Club", intelligence: 10 },
+            { text: "Join an Art Club", happiness: 10, intelligence: 3 }
+        ]
+    },
+    {
+        minAge: 6,
+        maxAge: 12,
+        text: "You have a difficult homework assignment.",
+        choices: [
+            { text: "Work Hard", intelligence: 8, happiness: -3 },
+            { text: "Ask for Help", intelligence: 5, happiness: 3 },
+            { text: "Skip It", happiness: 5, intelligence: -5 }
+        ]
+    },
+    {
+        minAge: 6,
+        maxAge: 12,
+        text: "Your family adopts a pet!",
+        choices: [
+            { text: "Take Care of It", happiness: 12 },
+            { text: "Play With It", happiness: 8 },
+            { text: "Ignore It", happiness: -5 }
+        ]
+    },
+    {
+        minAge: 6,
+        maxAge: 12,
+        text: "You have the opportunity to enter a school competition.",
+        choices: [
+            { text: "Enter the Competition", intelligence: 8, happiness: 5 },
+            { text: "Practice First", intelligence: 6 },
+            { text: "Don't Participate", happiness: -2 }
+        ]
+    },
+     // TEENAGE YEARS (AGES 13–17)
+    {
+        minAge: 13,
+        maxAge: 17,
+        text: "You have an important exam tomorrow.",
+        choices: [
+            { text: "Study All Night", intelligence: 12, health: -5 },
+            { text: "Study Normally", intelligence: 7 },
+            { text: "Don't Study", intelligence: -8, happiness: 5 }
         ]
     },
     {
         minAge: 13,
-        maxAge: 25,
-        text: "Your friends invite you on a weekend trip.",
+        maxAge: 17,
+        text: "Your friends invite you to a party.",
         choices: [
-            { text: "Go on the Trip ($200)", money: -200, happiness: 15 },
-            { text: "Stay Home", happiness: -3, intelligence: 3 }
+            { text: "Attend", happiness: 12 },
+            { text: "Stay Home and Study", intelligence: 8, happiness: -3 },
+            { text: "Spend Time With Family", happiness: 6 }
         ]
     },
     {
-        minAge: 18,
-        maxAge: 65,
-        text: "You receive an unexpected job opportunity.",
+        minAge: 13,
+        maxAge: 17,
+        text: "You are offered a part-time job.",
         choices: [
-            { text: "Accept the Opportunity", money: 1000, happiness: 5 },
+            { text: "Accept the Job", money: 1500, happiness: -3 },
+            { text: "Focus on School", intelligence: 7 },
+            { text: "Decline", happiness: 3 }
+        ]
+    },
+    {
+        minAge: 13,
+        maxAge: 17,
+        text: "You have an opportunity to join a school sports team.",
+        choices: [
+            { text: "Join the Team", health: 12, happiness: 6 },
+            { text: "Focus on Academics", intelligence: 10 },
             { text: "Decline", happiness: -2 }
         ]
     },
     {
-        minAge: 18,
-        maxAge: 100,
-        text: "You have an unexpected expense.",
+        minAge: 13,
+        maxAge: 17,
+        text: "You are struggling with a difficult class.",
         choices: [
-            { text: "Pay $500", money: -500, happiness: 3 },
-            { text: "Delay Payment", happiness: -10 }
+            { text: "Get Tutoring ($100)", money: -100, intelligence: 12 },
+            { text: "Study Independently", intelligence: 7 },
+            { text: "Give Up", intelligence: -8, happiness: -5 }
         ]
     },
     {
-        minAge: 25,
-        maxAge: 80,
-        text: "You have an opportunity to invest in yourself.",
+        minAge: 13,
+        maxAge: 17,
+        text: "You receive $500 as a birthday gift!",
         choices: [
-            { text: "Take a Course ($1000)", money: -1000, intelligence: 12 },
-            { text: "Save Your Money", happiness: 2 }
+            { text: "Save It", money: 500 },
+            { text: "Spend Some", money: 250, happiness: 10 },
+            { text: "Buy Something Expensive", happiness: 15 }
+        ]
+    },
+     // YOUNG ADULTHOOD (AGES 18–29)
+    {
+        minAge: 18,
+        maxAge: 29,
+        text: "You receive an unexpected job offer.",
+        choices: [
+            { text: "Accept the Opportunity", money: 3000, happiness: 5 },
+            { text: "Negotiate", money: 1500, intelligence: 5 },
+            { text: "Decline", happiness: -3 }
+        ]
+    },
+    {
+        minAge: 18,
+        maxAge: 29,
+        text: "Your friends invite you on a vacation.",
+        choices: [
+            { text: "Go ($1500)", money: -1500, happiness: 20 },
+            { text: "Take a Short Trip ($500)", money: -500, happiness: 10 },
+            { text: "Stay Home", happiness: -3 }
+        ]
+    },
+    {
+        minAge: 18,
+        maxAge: 29,
+        text: "You have the chance to start a small business.",
+        choices: [
+            { text: "Start the Business ($2000)", money: -2000, intelligence: 12 },
+            { text: "Research Business Ideas", intelligence: 8 },
+            { text: "Avoid the Risk", happiness: 2 }
+        ]
+    },
+    {
+        minAge: 18,
+        maxAge: 29,
+        text: "You receive a scholarship opportunity.",
+        choices: [
+            { text: "Apply", intelligence: 10, money: 2000 },
+            { text: "Focus on Work", money: 1000 },
+            { text: "Ignore It", happiness: -3 }
+        ]
+    },
+    {
+        minAge: 18,
+        maxAge: 29,
+        text: "Your car needs expensive repairs.",
+        choices: [
+            { text: "Repair It ($1200)", money: -1200, happiness: 3 },
+            { text: "Use Public Transportation", happiness: -5 },
+            { text: "Delay Repairs", happiness: -10 }
+        ]
+    },
+    {
+        minAge: 18,
+        maxAge: 29,
+        text: "You are offered an internship.",
+        choices: [
+            { text: "Accept", intelligence: 12, money: 500 },
+            { text: "Focus on Your Current Job", money: 1000 },
+            { text: "Decline", happiness: 2 }
+        ]
+    },
+     // ADULTHOOD (AGES 30–49)
+    {
+        minAge: 30,
+        maxAge: 49,
+        text: "You are offered a promotion at work.",
+        choices: [
+            { text: "Accept", money: 10000, happiness: -5 },
+            { text: "Negotiate Benefits", money: 5000, happiness: 5 },
+            { text: "Decline", happiness: 8 }
         ]
     },
     {
         minAge: 30,
-        maxAge: 100,
-        text: "You are feeling stressed from everyday responsibilities.",
+        maxAge: 49,
+        text: "You have an opportunity to purchase a home.",
         choices: [
-            { text: "Take a Vacation ($1500)", money: -1500, happiness: 20 },
-            { text: "Exercise", health: 8, happiness: 5 },
-            { text: "Ignore It", happiness: -10, health: -5 }
+            { text: "Buy a Home ($20000)", money: -20000, happiness: 15 },
+            { text: "Continue Renting", happiness: 3 },
+            { text: "Save for Later", intelligence: 3 }
+        ]
+    },
+    {
+        minAge: 30,
+        maxAge: 49,
+        text: "Your family wants to take a vacation.",
+        choices: [
+            { text: "Luxury Vacation ($5000)", money: -5000, happiness: 25 },
+            { text: "Budget Vacation ($1000)", money: -1000, happiness: 12 },
+            { text: "Stay Home", happiness: -5 }
+        ]
+    },
+    {
+        minAge: 30,
+        maxAge: 49,
+        text: "You are feeling stressed from work.",
+        choices: [
+            { text: "Take Time Off", happiness: 15, money: -1000 },
+            { text: "Exercise", health: 10, happiness: 5 },
+            { text: "Ignore It", health: -8, happiness: -10 }
+        ]
+    },
+    {
+        minAge: 30,
+        maxAge: 49,
+        text: "You receive an unexpected bonus!",
+        choices: [
+            { text: "Keep the Bonus", money: 5000 },
+            { text: "Spend Half", money: 2500, happiness: 12 },
+            { text: "Donate It", happiness: 20 }
+        ]
+    },
+    {
+        minAge: 30,
+        maxAge: 49,
+        text: "You have the chance to return to school.",
+        choices: [
+            { text: "Take Classes ($3000)", money: -3000, intelligence: 15 },
+            { text: "Study Online ($500)", money: -500, intelligence: 8 },
+            { text: "Decline", happiness: 2 }
+        ]
+    },
+     // MIDDLE AGE (AGES 50–64)
+    {
+        minAge: 50,
+        maxAge: 64,
+        text: "You are thinking about retirement.",
+        choices: [
+            { text: "Focus on Saving", money: 5000, happiness: -3 },
+            { text: "Enjoy Life", happiness: 15, money: -2000 },
+            { text: "Continue Working", money: 3000 }
         ]
     },
     {
         minAge: 50,
-        maxAge: 120,
-        text: "You are thinking about your future.",
+        maxAge: 64,
+        text: "Your doctor recommends improving your lifestyle.",
         choices: [
-            { text: "Focus on Health", health: 10, happiness: 3 },
-            { text: "Focus on Wealth", money: 2000, happiness: -5 },
-            { text: "Spend Time With Family", happiness: 15 }
+            { text: "Exercise Regularly", health: 15, happiness: 5 },
+            { text: "Improve Your Diet", health: 10 },
+            { text: "Ignore the Advice", health: -10 }
+        ]
+    },
+    {
+        minAge: 50,
+        maxAge: 64,
+        text: "You are offered an opportunity to mentor someone.",
+        choices: [
+            { text: "Become a Mentor", happiness: 12, intelligence: 5 },
+            { text: "Offer Occasional Advice", happiness: 5 },
+            { text: "Decline", happiness: -2 }
+        ]
+    },
+    {
+        minAge: 50,
+        maxAge: 64,
+        text: "You receive an inheritance.",
+        choices: [
+            { text: "Save the Money", money: 20000 },
+            { text: "Spend Some", money: 10000, happiness: 15 },
+            { text: "Donate It", happiness: 25 }
+        ]
+    },
+     // SENIOR YEARS (AGES 65–120)
+    {
+        minAge: 65,
+        maxAge: 120,
+        text: "You are considering retirement.",
+        choices: [
+            { text: "Retire and Relax", happiness: 15 },
+            { text: "Continue Working", money: 5000, health: -3 },
+            { text: "Volunteer", happiness: 12, intelligence: 3 }
+        ]
+    },
+    {
+        minAge: 65,
+        maxAge: 120,
+        text: "Your family invites you to a reunion.",
+        choices: [
+            { text: "Attend", happiness: 20 },
+            { text: "Send a Gift ($500)", money: -500, happiness: 8 },
+            { text: "Decline", happiness: -8 }
+        ]
+    },
+    {
+        minAge: 65,
+        maxAge: 120,
+        text: "You discover a new hobby.",
+        choices: [
+            { text: "Gardening", health: 8, happiness: 10 },
+            { text: "Reading", intelligence: 8, happiness: 5 },
+            { text: "Traveling ($2000)", money: -2000, happiness: 20 }
+        ]
+    },
+    {
+        minAge: 65,
+        maxAge: 120,
+        text: "You are offered a free community health program.",
+        choices: [
+            { text: "Participate", health: 12, happiness: 5 },
+            { text: "Attend Occasionally", health: 5 },
+            { text: "Decline", happiness: -2 }
+        ]
+    },
+    {
+        minAge: 65,
+        maxAge: 120,
+        text: "You are reflecting on your life achievements.",
+        choices: [
+            { text: "Celebrate With Family ($1000)", money: -1000, happiness: 20 },
+            { text: "Write Your Life Story", intelligence: 8, happiness: 10 },
+            { text: "Enjoy a Quiet Day", happiness: 5 }
         ]
     }
 ];
 function generateLifeEvent() {
-    const available = lifeEvents.filter(event =>
-        player.age >= event.minAge && player.age <= event.maxAge
-    );
-    if (available.length === 0) {
-        $("eventDescription").textContent = "Another year has passed.";
+    // No random events before age 6
+    if (player.age < 6) {
+        $("eventDescription").textContent =
+            "You are enjoying your early childhood!";
         $("eventChoices").innerHTML = "";
         pendingEvent = false;
         return;
     }
-    const event = available[random(0, available.length - 1)];
-    pendingEvent = true;
-    $("eventDescription").textContent = event.text;
+     const available = lifeEvents.filter(event =>
+        player.age >= event.minAge &&
+        player.age <= event.maxAge
+    );
+     if (available.length === 0) {
+        $("eventDescription").textContent =
+            "Another year has passed.";
+        $("eventChoices").innerHTML = "";
+        pendingEvent = false;
+        return;
+    }
+     const event = available[random(0, available.length - 1)];
+     pendingEvent = true;
+     $("eventDescription").textContent = event.text;
     $("eventChoices").innerHTML = "";
-    event.choices.forEach(choice => {
+     event.choices.forEach(choice => {
         const button = document.createElement("button");
-        button.textContent = choice.text;
-        button.addEventListener("click", () => {
+         button.textContent = choice.text;
+         button.addEventListener("click", () => {
             if (choice.money && player.money + choice.money < 0) {
                 alert("You don't have enough money.");
                 return;
             }
             Object.entries(choice).forEach(([key, value]) => {
                 if (key === "text") return;
-                if (key === "money") {
+                 if (key === "money") {
                     player.money += value;
                 } else {
                     player[key] = clamp(player[key] + value);
                 }
             });
-            pendingEvent = false;
-            $("eventDescription").textContent = `You chose: ${choice.text}`;
-            $("eventChoices").innerHTML = "";
-            updateStats();
+             pendingEvent = false;
+             $("eventDescription").textContent =
+                `You chose: ${choice.text}`;
+             $("eventChoices").innerHTML = "";
+             updateStats();
             saveProgress();
         });
-        $("eventChoices").appendChild(button);
+         $("eventChoices").appendChild(button);
     });
 }
 function ageUp() {
@@ -332,9 +603,15 @@ function ageUp() {
         }
     }
     updateStats();
-    generateLifeEvent();
-    saveProgress();
+    if (player.age >= 6) {
+        generateLifeEvent();
+    } else {
+        $("eventDescription").textContent =
+        `You are now ${player.age} years old!`;
+        $("eventChoices").innerHTML = "";
+        pendingEvent = false;
 }
+ saveProgress();}
 function openMenu(title, options) {
     $("actionMenuTitle").textContent = title;
     $("actionMenuContent").innerHTML = "";
