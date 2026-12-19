@@ -158,21 +158,45 @@ function changeMoney(amount) {
     updateStats();
     saveProgress();
 }
-function startLife() {
+let countries = [];
+async function loadCountries() {
+    if (countries.length > 0) return;
+    try {
+        const response = await fetch(
+            "https://restcountries.com/v3.1/all?fields=name,independent"
+        );
+        if (!response.ok) throw new Error("Failed to load countries");
+        const data = await response.json();
+        countries = data
+            .filter(country => country.independent === true)
+            .map(country => country.name.common)
+            .sort();
+        localStorage.setItem("lifeSimCountries", JSON.stringify(countries));
+    } catch (error) {
+        console.error(error);
+        try {
+            countries = JSON.parse(
+                localStorage.getItem("lifeSimCountries") || "[]"
+            );
+        } catch {
+            countries = [];
+        }
+        if (countries.length === 0) {
+            countries = ["United States", "Canada", "United Kingdom", "India", "Australia"];
+        }
+    }
+}
+async function startLife() {
     const name = $("characterName").value.trim();
     const gender = $("genderDropdown").value;
     let country = $("countryDropdown").value;
     const difficulty = $("difficultyDropdown").value;
-    if (!name || [gender, country, difficulty].includes("Select")) {
+    if (!name || gender === "Select" || country === "Select" || difficulty === "Select") {
         alert("Complete all character options.");
         return;
     }
-    if (country === "Random") { //Add more countries.
-        const countries = [
-            "USA", "Canada", "UK", "India", "Australia", "Germany", "France", 
-            "Japan", "Brazil", "Mexico", "South Africa", "Egypt", "Nigeria", 
-            "Kenya", "Australia", "New Zealand", "Argentina", "Chile", "Colombia"
-        ];
+    if (country === "Random") {
+        await loadCountries();
         country = countries[random(0, countries.length - 1)];
     }
     const startingMoney = {
