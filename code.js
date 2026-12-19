@@ -155,7 +155,17 @@ function startLife() {
         savings: 0,
         yearsWorked: 0,
         activitiesThisYear: 0,
-        alive: true
+        alive: true,
+        educationYears: 0,
+        educationProgram: null,
+        educationProgress: 0,
+        educationDuration: 0,
+        educationCost: 0,
+        workExperience: 0,
+        careerLevel: 0,
+        medicalResidency: 0,
+        certifications: [],
+        careerHistory: [],
     };
     pendingEvent = false;
     $("eventDescription").textContent = `${name} was born in ${country}!`;
