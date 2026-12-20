@@ -1,55 +1,122 @@
+:root {
+    --top-color: #000000;
+    --mid-color: #000000;
+    --bottom-color: #00ffff;
+}
+* {
+    box-sizing: border-box;
+}
 body {
-  font-family: sans-serif;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-  margin: 0;
-  background: linear-gradient(to bottom, var(--top-color, #00ff15), var(--mid-color, #00e5ff), var(--bottom-color, #7700ff));
+    margin: 0;
+    min-height: 100vh;
+    padding: 30px 15px;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(180deg, var(--top-color), var(--mid-color), var(--bottom-color));
+    background-attachment: fixed;
+    color: white;
+    text-align: center;
 }
 .screen {
-  padding: 20px;
-  border: 1px solid #000000;
-  border-radius: 8px;
-  background: linear-gradient(to bottom, var(--top-color, #00ff15), var(--mid-color, #00e5ff), var(--bottom-color, #7700ff));
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0);
+    display: none;
+    width: 100%;
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 25px;
+    border-radius: 15px;
+    background: rgba(0, 0, 0, 0.75);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
 }
 h1 {
-  text-align: center;
-  color: #ffffff;
+    font-size: 32px;
+    margin-bottom: 20px;
 }
-input[type="text"],
-input[type="password"] {
-  width: 100%;
-  padding: 10px;
-  margin-bottom: 10px;
-  border: 1px solid #000000;
-  border-radius: 6px;
-  box-sizing: border-box; 
+h2 {
+    font-size: 24px;
+}
+h3 {
+    font-size: 20px;
+}
+p {
+    line-height: 1.6;
 }
 button {
-  width: 100%;
-  padding: 10px;
-  background-color: #ffffff;
-  color: #8a0000;
-  border: none;
-  border-radius: 10px;
-  cursor: pointer;
-  font-size: 16px;
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    margin: 10px auto;
+    padding: 13px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #00c8d7;
+    color: #000000;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
 }
 button:hover {
-  background-color: #000000;
+    background: #00ffff;
+    transform: translateY(-2px);
 }
-#forgotAccountButton {
-  margin-top: 2rem;
+button:active {
+    transform: translateY(0);
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
+}
+input,
+select {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    margin: 10px auto 20px;
+    padding: 12px;
+    border: 1px solid #777;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #000000;
+    font-size: 16px;
+}
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
 }
 #themeColorMenu {
-    background-color: transparent;
-    color: white;
+    width: 100%;
+    max-width: 450px;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 12px;
+    background: rgba(25, 25, 25, 0.95);
+    border: 1px solid #00ffff;
 }
-#themeColorMenu label {
-    color: white;
+#themeColorMenu input[type="color"] {
+    width: 100px;
+    height: 50px;
+    padding: 3px;
+    cursor: pointer;
 }
-#themeColorMenu h3 {
-    color: white;
+#accountManagementScreen button {
+    margin-top: 15px;
+}
+@media (max-width: 600px) {
+    body {
+        padding: 15px 10px;
+    }
+    .screen {
+        padding: 18px;
+    }
+    h1 {
+        font-size: 26px;
+    }
+    h2 {
+        font-size: 21px;
+    }
+    button {
+        font-size: 15px;
+    }
 }

@@ -1,10 +1,53 @@
-select {
-  width: 100%;
-  padding: 10px;
-  margin-bottom: 10px;
-  border: 1px solid #000000;
-  border-radius: 6px;
-  box-sizing: border-box;
-  background-color: #ffffff;
-  color: #000000;
+#scoreScreen {
+    text-align: center;
+}
+#scoreScreen h1 {
+    color: #00ffff;
+    margin-bottom: 15px;
+}
+#finalStats {
+    width: 100%;
+    margin: 25px auto;
+    padding: 20px;
+    border-radius: 12px;
+    background: rgba(20, 20, 20, 0.9);
+    border: 1px solid rgba(0, 255, 255, 0.4);
+}
+#finalStats h3 {
+    color: #00ffff;
+    margin-top: 0;
+}
+#finalStats p {
+    font-size: 18px;
+    margin: 12px 0;
+}
+#finalScore {
+    color: #00ff99;
+    font-size: 32px;
+    font-weight: bold;
+}
+#backButton2 {
+    background: #00d084;
+    color: black;
+}
+#backButton2:hover {
+    background: #00ffaa;
+}
+#returnToLoginButton {
+    background: #555555;
+    color: white;
+}
+#returnToLoginButton:hover {
+    background: #777777;
+}
+@media (max-width: 600px) {
+    #finalStats {
+        padding: 15px;
+    }
+    #finalStats p {
+        font-size: 16px;
+    }
+    #finalScore {
+        font-size: 26px;
+    }
 }

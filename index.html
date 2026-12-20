@@ -14,30 +14,27 @@
             <p>Bitlife but not rated 'R'</p>
             <input type="text" id="nameInput" placeholder="Username" autocomplete="username">
             <input type="password" id="passwordInput" placeholder="Password" autocomplete="current-password">
-            <button id="loginButton">Login / Create Account</button>
-            <button id="manageAccountsButton">Manage Accounts</button>
-            <button id="themeColorButton">Change Theme Color</button>
+            <button id="loginButton" type="button">Login / Create Account</button>
+            <button id="manageAccountsButton" type="button">Manage Accounts</button>
+            <button id="themeColorButton" type="button">Change Theme Color</button>
             <div id="themeColorMenu" style="display: none;">
                 <h3>Choose Your Colors</h3>
                 <label for="topColorPicker">Select Top Color:</label>
-                <input type="color" id="topColorPicker" value="#00ff15">
-                <br><br>
+                <input type="color" id="topColorPicker" value="#000000">
                 <label for="midColorPicker">Select Middle Color:</label>
-                <input type="color" id="midColorPicker" value="#00e5ff">
-                <br><br>
+                <input type="color" id="midColorPicker" value="#000000">
                 <label for="bottomColorPicker">Select Bottom Color:</label>
-                <input type="color" id="bottomColorPicker" value="#7700ff">
-                <br><br>
-                <button id="resetThemeButton">Reset Theme</button>
-                <button id="closeThemeButton">Close</button>
+                <input type="color" id="bottomColorPicker" value="#00ffff">
+                <button id="resetThemeButton" type="button">Reset Theme</button>
+                <button id="closeThemeButton" type="button">Close</button>
             </div>
         </div>
         <div id="accountManagementScreen" class="screen">
             <h1>Account Management</h1>
             <input type="text" id="deleteUsernameInput" placeholder="Username to delete">
-            <button id="deleteAccountButton">Delete Account</button>
-            <button id="clearAccountsButton">Clear All Accounts</button>
-            <button id="backToLoginFromAccountMgmt">Back to Login</button>
+            <button id="deleteAccountButton" type="button">Delete Account</button>
+            <button id="clearAccountsButton" type="button">Clear All Accounts</button>
+            <button id="backToLoginFromAccountMgmt" type="button">Back to Login</button>
         </div>
         <div id="gameScreen" class="screen">
             <h1>Create Your Character</h1>
@@ -54,12 +51,12 @@
             <label for="countryDropdown">Starting Country</label>
             <select id="countryDropdown">
                 <option value="Select">Select Country</option>
-                <option value="USA">United States</option>
+                <option value="United States">United States</option>
                 <option value="Canada">Canada</option>
-                <option value="UK">United Kingdom</option>
+                <option value="United Kingdom">United Kingdom</option>
                 <option value="India">India</option>
                 <option value="Australia">Australia</option>
-                <option value="Random">Random</option>
+                <option value="Random">Random (193 UN Countries)</option>
             </select>
             <label for="difficultyDropdown">Difficulty</label>
             <select id="difficultyDropdown">
@@ -68,8 +65,8 @@
                 <option value="Normal">Normal</option>
                 <option value="Hard">Hard</option>
             </select>
-            <button id="startLifeButton">Start Life</button>
-            <button id="backButton">Back to Login</button>
+            <button id="startLifeButton" type="button">Start Life</button>
+            <button id="backButton" type="button">Back to Login</button>
         </div>
         <div id="lifeScreen" class="screen">
             <h1>Your Life</h1>
@@ -86,26 +83,26 @@
             </div>
             <div id="lifeEvents">
                 <h3>Life Events</h3>
-                <p id="eventDescription">Your life has just begun!</p>
+                <p id="eventDescription" aria-live="polite">Your life has just begun!</p>
                 <div id="eventChoices"></div>
             </div>
             <div id="lifeActions">
                 <h3>Actions</h3>
-                <button id="ageUpButton">Age Up (+1 Year)</button>
-                <button id="endLifeButton">End Life</button>
-                <button id="educationButton">Education</button>
-                <button id="careerButton">Career</button>
-                <button id="financeButton">Finances</button>
-                <button id="relationshipsButton">Relationships</button>
-                <button id="activitiesButton">Activities</button>
+                <button id="ageUpButton" type="button">Age Up (+1 Year)</button>
+                <button id="endLifeButton" type="button">End Life</button>
+                <button id="educationButton" type="button" aria-expanded="false" aria-controls="actionMenu">Education</button>
+                <button id="careerButton" type="button" aria-expanded="false" aria-controls="actionMenu">Career</button>
+                <button id="financeButton" type="button" aria-expanded="false" aria-controls="actionMenu">Finances</button>
+                <button id="relationshipsButton" type="button" aria-expanded="false" aria-controls="actionMenu">Relationships</button>
+                <button id="activitiesButton" type="button" aria-expanded="false" aria-controls="actionMenu">Activities</button>
+                <div id="actionMenu" style="display: none;">
+                    <h3 id="actionMenuTitle">Actions</h3>
+                    <div id="actionMenuContent"></div>
+                    <button id="closeActionMenuButton" type="button">Close</button>
+                </div>
             </div>
-            <div id="actionMenu" style="display: none;">
-                <h3 id="actionMenuTitle">Actions</h3>
-                <div id="actionMenuContent"></div>
-                <button id="closeActionMenuButton">Close</button>
-            </div>
-            <button id="saveGameButton">Save Game</button>
-            <button id="exitGameButton">Exit to Login</button>
+            <button id="saveGameButton" type="button">Save Game</button>
+            <button id="exitGameButton" type="button">Exit to Login</button>
         </div>
         <div id="scoreScreen" class="screen">
             <h1>Life Summary</h1>
@@ -119,8 +116,8 @@
                 <p>Education: <span id="finalEducation">None</span></p>
             </div>
             <h2>Final Score: <span id="finalScore">0</span></h2>
-            <button id="backButton2">Start a New Life</button>
-            <button id="returnToLoginButton">Back to Login</button>
+            <button id="backButton2" type="button">Start a New Life</button>
+            <button id="returnToLoginButton" type="button">Back to Login</button>
         </div>
         <script src="code.js"></script>
     </body>
