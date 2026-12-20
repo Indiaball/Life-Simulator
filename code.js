@@ -108,6 +108,7 @@ function deleteAccount() {
         if (currentUser === username) {
             currentUser = null;
             player = null;
+            pendingEvent = false;
             showScreen("loginScreen");
         }
         $("deleteUsernameInput").value = "";
@@ -157,43 +158,68 @@ function changeMoney(amount) {
     saveProgress();
 }
 let countries = [];
+let countriesLoadingPromise = null;
 async function loadCountries() {
-    if (countries.length === 193) return;
-    try {
+    if (countries.length === 193) return countries;
+    if (countriesLoadingPromise) return countriesLoadingPromise;
+    countriesLoadingPromise = (async () => {
+        try {
+            const cached = localStorage.getItem("lifeSimCountries");
+            if (cached) {
+                const parsed = JSON.parse(cached);
+                if (
+                    Array.isArray(parsed) &&
+                    parsed.length === 193 &&
+                    parsed.every(name => typeof name === "string") &&
+                    new Set(parsed).size === 193
+                ) {
+                    countries = parsed;
+                    console.log("Loaded 193 countries from cache.");
+                    return countries;
+                }
+            }
+        } catch (error) {
+            console.warn("Country cache unavailable:", error);
+        }
         const response = await fetch(
             "https://restcountries.com/v3.1/all?fields=name,unMember"
         );
         if (!response.ok) {
-            throw new Error("Failed to load countries");
+            throw new Error(`Country API returned HTTP ${response.status}`);
         }
         const data = await response.json();
-        countries = data
-            .filter(country => country.unMember === true)
-            .map(country => country.name.common)
-            .sort();
-        if (countries.length !== 193) {
-            throw new Error("Unexpected number of UN member states");
+        if (!Array.isArray(data)) {
+            throw new Error("Invalid country API response.");
         }
-        localStorage.setItem(
-            "lifeSimCountries",
-            JSON.stringify(countries)
-        );
-        console.log(`Successfully loaded ${countries.length} UN member states`)
-    } catch (error) {
-        console.error("Error loading countries:", error);
-        try {
-            countries = JSON.parse(
-                localStorage.getItem("lifeSimCountries") || "[]"
+        const loaded = [...new Set(
+            data
+                .filter(country =>
+                    country.unMember === true &&
+                    typeof country.name?.common === "string"
+                )
+                .map(country => country.name.common)
+        )].sort((a, b) => a.localeCompare(b));
+        if (loaded.length !== 193) {
+            throw new Error(
+                `Expected 193 UN member states, received ${loaded.length}.`
             );
-        } catch {
-            countries = [];
         }
-        if (countries.length === 0) {
-            countries = [
-                "United States", "Canada", "Russia", "Japan",
-                "United Kingdom", "India", "Australia", "Germany"
-            ];
+        countries = loaded;
+        try {
+            localStorage.setItem(
+                "lifeSimCountries",
+                JSON.stringify(countries)
+            );
+        } catch (error) {
+            console.warn("Could not cache countries:", error);
         }
+        console.log("Successfully loaded 193 UN member states.");
+        return countries;
+    })();
+    try {
+        return await countriesLoadingPromise;
+    } finally {
+        countriesLoadingPromise = null;
     }
 }
 async function startLife() {
@@ -206,8 +232,18 @@ async function startLife() {
         return;
     }
     if (country === "Random") {
-        await loadCountries();
-        country = countries[random(0, countries.length - 1)];
+        try {
+            const availableCountries = await loadCountries();
+            if (availableCountries.length !== 193) {
+                throw new Error("Country list is incomplete.");
+            }
+            country = availableCountries[random(0, availableCountries.length - 1)];
+            console.log("Randomly selected country:", country);
+        } catch (error) {
+            console.error("Country selection failed:", error);
+            alert("Unable to retrieve the 193 UN member states. Check your internet connection and try again.");
+            return;
+        }
     }
     const startingMoney = {
         Easy: 5000,
@@ -1182,12 +1218,13 @@ function financeMenu() {
                     alert("Not enough money.");
                     return;
                 }
-                const result = random(-200, 400);
-                player.money += result;
+                player.money -= 500;
+                const profit = random(-200, 400);
+                player.money += 500 + profit;
                 alert(
-                    result >= 0
-                        ? `Your investment earned ${formatMoney(result)}!`
-                        : `Your investment lost ${formatMoney(-result)}.`
+                    profit >= 0
+                        ? `Your investment earned ${formatMoney(profit)}!`
+                        : `Your investment lost ${formatMoney(-profit)}.`
                 );
                 updateStats();
                 saveProgress();
@@ -1296,6 +1333,11 @@ function activitiesMenu() {
         activities.map(activity => ({
             text: activity.text,
             action: () => {
+                if (player.activitiesThisYear >= 3) {
+                    alert("You have reached your activity limit for this year.");
+                    closeMenu();
+                    return;
+                }
                 if (player.money + activity.money < 0) {
                     alert("Not enough money.");
                     return;
