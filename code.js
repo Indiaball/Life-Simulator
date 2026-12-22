@@ -4,7 +4,7 @@ let currentUser = null;
 let player = null;
 let pendingEvent = false;
 const defaultTheme = { top: "#000000", mid: "#000000", bottom: "#00ffff" };
-const countries /*UN Member states*/ = [
+const countries = [
     "Afghanistan","Albania","Algeria","Andorra","Angola","Antigua and Barbuda","Argentina",
     "Armenia","Australia","Austria","Azerbaijan","Bahamas","Bahrain","Bangladesh","Barbados",
     "Belarus","Belgium","Belize","Benin","Bhutan","Bolivia","Bosnia and Herzegovina","Botswana",
@@ -105,6 +105,10 @@ function normalizePlayer() {
     player.delayedEvents ||= [];
     player.eventHistory ||= [];
     player.recentEventIndices ||= [];
+    player.eventCounts ||= {};
+    player.delayedEventCounts ||= {};
+    player.activityHistory ||= {};
+    player.businessStarted ??= false;
     player.reputation ??= 50;
     player.financialDiscipline ??= 50;
     player.relationship ??= "Single";
@@ -262,7 +266,7 @@ async function startLife() {
         scholarship:0,medicalResidency:0,certifications:[],
         careerHistory:[],careerLevel:0,lastPromotionAge:-1,
         eventState:null,delayedEvents:[],eventHistory:[],
-        recentEventIndices:[],reputation:50,financialDiscipline:50
+        recentEventIndices:[],eventCounts:{},delayedEventCounts:{},activityHistory:{},businessStarted:false,reputation:50,financialDiscipline:50
     };
     pendingEvent=false;
     closeMenu();
@@ -797,6 +801,10 @@ function restoreEvent() {
 function generateLifeEvent() {
     player.delayedEvents ||= [];
     player.recentEventIndices ||= [];
+    player.eventCounts ||= {};
+    player.delayedEventCounts ||= {};
+    player.activityHistory ||= {};
+    player.businessStarted ??= false;
     const dueIndex=player.delayedEvents.findIndex(event => event.triggerAge<=player.age);
     if(dueIndex!==-1) {
         const delayed=player.delayedEvents.splice(dueIndex,1)[0];
@@ -911,6 +919,188 @@ function obtainCertification(name,cost,eligible) {
     updateStats();
     saveProgress();
     closeMenu();
+}
+function requirementsMenu() {
+    if (!player || !player.alive) return;
+    const options = [];
+    options.push({
+        text: "===== EDUCATION REQUIREMENTS =====",
+        action: () => {}
+    });
+    educationPrograms.forEach(program => {
+        const requirements = [
+            {label: `Age ${program.minAge}+`, met: player.age >= program.minAge},
+            {label: program.requirement, met: hasDegree(program.requirement)},
+            {label: "Not already completed", met: !hasDegree(program.name)},
+            {label: "Not currently enrolled", met: !player.educationProgram}
+        ];
+        if (program.name === "Medical Degree") {
+            requirements.push({
+                label: "Biology Bachelor's Degree",
+                met: player.degreeMajors["Bachelor's Degree"] === "Biology"
+            });
+        }
+        const eligible = requirements.every(req => req.met);
+        options.push({
+            text: `${eligible ? "✅" : "🔒"} ${program.name}`,
+            action: () => {
+                alert(
+                    `${program.name}\n\n` +
+                    requirements.map(req => `${req.met ? "✅" : "❌"} ${req.label}`).join("\n") +
+                    `\n\nDuration: ${program.duration} years` +
+                    `\nTuition: ${formatMoney(program.cost)}/year`
+                );
+            }
+        });
+    });
+    options.push({
+        text: "===== CAREER REQUIREMENTS =====",
+        action: () => {}
+    });
+    jobs.forEach(job => {
+        const requirements = [
+            {label: `Age ${job.minAge}+`, met: player.age >= job.minAge},
+            {label: `Intelligence ${job.intelligence}+`, met: player.intelligence >= job.intelligence},
+            {label: job.education, met: hasDegree(job.education)},
+            {label: `${job.experience} years of experience`, met: player.workExperience >= job.experience}
+        ];
+        if (job.major) {
+            requirements.push({
+                label: `${job.major} major`,
+                met: player.degreeMajors[job.education] === job.major
+            });
+        }
+        if (job.priorJob) {
+            requirements.push({
+                label: `Previous job: ${job.priorJob}`,
+                met: player.careerHistory.some(entry => entry.job === job.priorJob)
+            });
+        }
+        if (job.certification) {
+            requirements.push({
+                label: job.certification,
+                met: player.certifications.includes(job.certification)
+            });
+        }
+        if (job.residency) {
+            requirements.push({
+                label: `${job.residency} years of residency`,
+                met: player.medicalResidency >= job.residency
+            });
+        }
+        const eligible = requirements.every(req => req.met);
+        options.push({
+            text: `${eligible ? "✅" : "🔒"} ${job.name}`,
+            action: () => {
+                alert(
+                    `${job.name}\n\n` +
+                    requirements.map(req => `${req.met ? "✅" : "❌"} ${req.label}`).join("\n") +
+                    `\n\nAnnual Salary: ${formatMoney(job.salary)}`
+                );
+            }
+        });
+    });
+    options.push({
+        text: "===== FINANCIAL REQUIREMENTS =====",
+        action: () => {}
+    });
+    const financialActions = [
+        {
+            name: "Deposit $1,000 Into Savings",
+            requirements: [{label: "$1,000 cash", met: player.money >= 1000}]
+        },
+        {
+            name: "Withdraw $1,000 From Savings",
+            requirements: [{label: "$1,000 savings", met: player.savings >= 1000}]
+        },
+        {
+            name: "Invest $500",
+            requirements: [
+                {label: "$500 cash", met: player.money >= 500},
+                {label: "Fewer than 2 investments this year", met: player.investmentsThisYear < 2}
+            ]
+        }
+    ];
+    financialActions.forEach(action => {
+        const eligible = action.requirements.every(req => req.met);
+        options.push({
+            text: `${eligible ? "✅" : "🔒"} ${action.name}`,
+            action: () => {
+                alert(
+                    `${action.name}\n\n` +
+                    action.requirements.map(req => `${req.met ? "✅" : "❌"} ${req.label}`).join("\n")
+                );
+            }
+        });
+    });
+    options.push({
+        text: "===== RELATIONSHIP REQUIREMENTS =====",
+        action: () => {}
+    });
+    const relationshipActions = [
+        {
+            name: "Make Friends",
+            requirements: [
+                {label: "Fewer than 3 relationship actions this year", met: player.relationshipActionsThisYear < 3}
+            ]
+        },
+        {
+            name: "Spend Time With Family",
+            requirements: [
+                {label: "Under age 13", met: player.age < 13},
+                {label: "Fewer than 3 relationship actions this year", met: player.relationshipActionsThisYear < 3}
+            ]
+        },
+        {
+            name: "Go on a Date",
+            requirements: [
+                {label: "Age 13+", met: player.age >= 13},
+                {label: "$100 cash", met: player.money >= 100},
+                {label: "Fewer than 3 relationship actions this year", met: player.relationshipActionsThisYear < 3}
+            ]
+        }
+    ];
+    relationshipActions.forEach(action => {
+        const eligible = action.requirements.every(req => req.met);
+        options.push({
+            text: `${eligible ? "✅" : "🔒"} ${action.name}`,
+            action: () => {
+                alert(
+                    `${action.name}\n\n` +
+                    action.requirements.map(req => `${req.met ? "✅" : "❌"} ${req.label}`).join("\n")
+                );
+            }
+        });
+    });
+    options.push({
+        text: "===== ACTIVITY REQUIREMENTS =====",
+        action: () => {}
+    });
+    const activities = [
+        {name: "Exercise", cost: 0},
+        {name: "Read a Book", cost: 0},
+        {name: "Play Video Games", cost: 0},
+        {name: "Go Shopping", cost: 200},
+        {name: "Go on Vacation", cost: 2000},
+        {name: "Volunteer", cost: 0}
+    ];
+    activities.forEach(activity => {
+        const requirements = [
+            {label: `${formatMoney(activity.cost)} available`, met: player.money >= activity.cost},
+            {label: "Fewer than 3 activities this year", met: player.activitiesThisYear < 3}
+        ];
+        const eligible = requirements.every(req => req.met);
+        options.push({
+            text: `${eligible ? "✅" : "🔒"} ${activity.name}`,
+            action: () => {
+                alert(
+                    `${activity.name}\n\n` +
+                    requirements.map(req => `${req.met ? "✅" : "❌"} ${req.label}`).join("\n")
+                );
+            }
+        });
+    });
+    openMenu("Requirements", options);
 }
 function educationMenu() {
     const options=[];
@@ -1204,6 +1394,7 @@ function ageUp() {
     saveProgress();
 }
 const actionMenuButtonIds={
+    Requirements:"requirementsButton",
     Education:"educationButton",
     Careers:"careerButton",
     Finances:"financeButton",
@@ -1518,6 +1709,7 @@ if (endLifeButton) {
         manuallyEndLife();
     };
 }
+bindButton("requirementsButton",requirementsMenu);
 bindButton("educationButton",educationMenu);
 bindButton("careerButton",careerMenu);
 bindButton("financeButton",financeMenu);
